@@ -1,0 +1,399 @@
+!Type:Cat
+NFood
+DFood and household
+E
+^
+NFood:Groceries
+DSupermarket
+E
+^
+NFood:Groceries:Market
+DOpen market
+E
+^
+NFood:Restaurants
+E
+^
+NHousing
+E
+^
+NHousing:Interest
+DInterest of the mortgage
+E
+^
+NHousing:ועד בית
+E
+^
+NSalary
+I
+^
+NGifts Received
+I
+^
+NHobbies
+E
+^
+!Type:Class
+NSummer
+^
+!Option:AutoSwitch
+!Account
+NChecking
+TBank
+DEveryday account
+^
+NSavings
+TBank
+^
+NVisa
+TCCard
+L10,000.00
+^
+Nארנק
+TCash
+^
+NApartment
+TOth A
+DWhere we live
+^
+NMortgage
+TOth L
+^
+NBrokerage
+TInvst
+^
+!Clear:AutoSwitch
+!Option:AutoSwitch
+!Account
+NChecking
+TBank
+^
+!Type:Bank 
+D12/31/99
+U12,000.00
+T12,000.00
+CX
+POpening Balance
+L[Checking]
+^
+D1/ 5' 0
+U9,500.00
+T9,500.00
+CX
+PFictional Employer Ltd
+MJanuary
+LSalary
+^
+D1/10' 0
+U-1,500.00
+T-1,500.00
+CX
+N101
+PTransfer to savings
+L[Savings]
+^
+D1/14' 0
+U-412.35
+T-412.35
+CX
+Pסופר דוגמה
+Mקניות לשבת
+LFood:Groceries
+^
+D1/14' 0
+U-20.00
+T-20.00
+CX
+PParking
+LHobbies
+^
+D1/14' 0
+U-20.00
+T-20.00
+CX
+PParking
+LHobbies
+^
+D1/20' 0
+U-3,200.00
+T-3,200.00
+C*
+PExample Bank
+MMonthly payment
+L[Mortgage]
+S[Mortgage]
+EPrincipal
+$-2,100.00
+SHousing:Interest
+$-1,050.50
+SHousing:ועד בית
+Eינואר
+$-49.50
+^
+D2/ 2' 0
+U-610.00
+T-610.00
+C*
+PCard payment
+L[Visa]
+^
+D2/ 5' 0
+U-5,000.00
+T-5,000.00
+PInvestment
+L[Brokerage]
+^
+D2/ 8' 0
+U-1,005.00
+T-1,005.00
+PBrokerage
+L[Brokerage]
+^
+D2/15' 0
+U-150.00
+T-150.00
+PCash machine
+L[ארנק]
+^
+D3/ 1' 0
+U-75.25
+T-75.25
+PWithout a category
+^
+D3/ 3' 0
+U-300.00
+T-300.00
+PFor the holidays
+L[Holiday Fund]
+^
+!Account
+NSavings
+TBank
+^
+!Type:Bank 
+D12/31/99
+U20,000.00
+T20,000.00
+CX
+POpening Balance
+L[Savings]
+^
+D1/10' 0
+U1,500.00
+T1,500.00
+CX
+PTransfer to savings
+L[Checking]
+^
+D6/30' 0
+U12.40
+T12.40
+PBalance Adjustment
+L[Savings]
+^
+!Account
+NVisa
+TCCard
+^
+!Type:CCard 
+D1/ 1' 0
+U0.00
+T0.00
+CX
+POpening Balance
+L[Visa]
+^
+D1/18' 0
+U-230.00
+T-230.00
+C*
+PFictional Bistro
+LFood:Restaurants/Summer
+^
+D1/25' 0
+U-380.00
+T-380.00
+C*
+PFictional Market
+LFood:Groceries:Market
+^
+D2/ 2' 0
+U610.00
+T610.00
+C*
+PCard payment
+L[Checking]
+^
+!Account
+Nארנק
+TCash
+^
+!Type:Cash 
+D2/15' 0
+U150.00
+T150.00
+PCash machine
+L[Checking]
+^
+D2/16' 0
+U-38.50
+T-38.50
+Pפלאפל הדוגמה
+LFood:Restaurants
+^
+!Account
+NApartment
+TOth A
+^
+!Type:Oth A
+D12/31/99
+U800,000.00
+T800,000.00
+POpening Balance
+L[Apartment]
+^
+D12/31' 0
+U25,000.00
+T25,000.00
+PNew estimate
+L[Apartment]
+^
+!Account
+NMortgage
+TOth L
+^
+!Type:Oth L
+D12/31/99
+U-400,000.00
+T-400,000.00
+POpening Balance
+L[Mortgage]
+^
+D1/20' 0
+U2,100.00
+T2,100.00
+PExample Bank
+MPrincipal
+L[Checking]
+^
+!Account
+NBrokerage
+TInvst
+^
+!Type:Invst
+D2/ 5' 0
+NXIn
+T5,000.00
+MInvestment
+L[Checking]
+$5,000.00
+^
+D2/ 7' 0
+NBuy
+YExample Industries
+I24.00
+Q100
+U2,412.00
+T2,412.00
+O12.00
+^
+D2/ 8' 0
+NBuyX
+YFictional Fund
+I10.00
+Q100
+U1,005.00
+T1,005.00
+O5.00
+L[Checking]
+$1,005.00
+^
+D3/15' 0
+NDiv
+YExample Industries
+U50.00
+T50.00
+^
+D4/ 3' 0
+NStkSplit
+YExample Industries
+Q20
+^
+D5/10' 0
+NSell
+YExample Industries
+I13 1/2
+Q80
+U1,070.00
+T1,070.00
+O10.00
+^
+D6/ 1' 0
+NReinvDiv
+YFictional Fund
+I12.50
+Q2.5
+U31.25
+T31.25
+^
+D7/ 1' 0
+NShrsIn
+YOld Company
+Q40
+MCertificates from the drawer
+^
+D8/ 1' 0
+NRtrnCap
+YFictional Fund
+U15.00
+T15.00
+^
+D9/ 1' 0
+NIntInc
+MInterest on cash
+U8.75
+T8.75
+^
+D10/ 1' 0
+NMiscExp
+MCustody
+LBrokerage Fees
+U18.00
+T18.00
+^
+!Type:Security
+NExample Industries
+SEXI
+TStock
+GGrowth
+^
+NFictional Fund
+SFFND
+TMutual Fund
+^
+NOld Company
+TStock
+^
+NForgotten Index
+SFIX
+TMarket Index
+^
+!Type:Memorized
+KP
+U-20.00
+T-20.00
+PParking
+LHobbies
+^
+!Type:Prices
+"EXI",24,"2/ 7' 0"
+^
+!Type:Prices
+"EXI",14 1/4,"12/29' 0"
+^
+!Type:Prices
+"FFND",12.75,"12/29' 0"
+^
+!Type:Prices
+"NOBODY",1.00,"12/29' 0"
+^

@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-sm: 0.93rem;
+  --text-xs: 0.86rem;
+  /* One calm blue for everything that can be clicked or is selected. */
+  --color-accent: #1d63ad;
+  --color-accent-dark: #164f8c;
+  --color-accent-soft: #e6effa;
+  /* Around everything that can be filled in. The lines of tables and buttons are lighter. */
+  --color-edge: #8391a7;
+  /* Behind entries with a date after today. */
+  --color-upcoming: #f3f6fb;
+  /* The row for a new entry. */
+  --color-entry: #f8fafd;
+  /* From here on, a register with its usual columns fits beside the sidebar. Otherwise a button shows the sidebar. */
+  --breakpoint-wide: 72rem;
+}
+
+/* The same arrow on every system. The usual one of a browser differs a lot. */
+@utility select-arrow {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.45rem center;
+  background-repeat: no-repeat;
+  background-size: 1.05rem;
+}
+
+@layer base {
+  /* 14 pixels, so that more fits on the screen. It still grows if the browser is set to larger text. */
+  html {
+    font-size: 87.5%;
+  }
+  /* A long name without spaces never makes anything wider than its place. */
+  body {
+    @apply bg-white text-slate-800 antialiased wrap-anywhere;
+  }
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-1 outline-accent;
+  }
+}

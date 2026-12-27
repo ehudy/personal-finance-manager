@@ -1,0 +1,73 @@
+[project]
+name = "personal-finance-manager"
+version = "0.16.1"
+description = "Self-hosted personal finance manager for macOS and Windows"
+requires-python = ">=3.14,<3.15"
+license = "MIT"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+  "alembic==1.20.1",
+  "fastapi==0.168.4",
+  "openpyxl==3.1.5",
+  "pydantic==2.14.4",
+  "sqlalchemy==2.1.10",
+  "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+  "hypothesis==6.177.3",
+  "mypy==2.5.0",
+  "playwright==1.66.1",
+  "pytest==9.2.0",
+  "ruff==0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.21,<1"]
+build-backend = "uv_build"
+
+[tool.uv]
+required-version = ">=0.11.21"
+# A Python that is already installed may contain an SQLite with a known corruption bug.
+python-preference = "only-managed"
+
+[tool.uv.build-backend]
+module-name = "pfm"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+src = ["src", "tests"]
+extend-include = ["../scripts/**/*.py"]
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "PTH", "RUF", "DTZ", "PLW1514", "S"]
+ignore = [
+  "S101",   # assert is used in tests and for impossible states
+  "S603",   # programs are started with fixed arguments, never through a shell
+  "S607",   # git, uv and npm are found through PATH on purpose
+  "RUF001", # letters of other alphabets are wanted, because user data may be in any language
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S310", "S608"]
+
+[tool.mypy]
+strict = true
+python_version = "3.14"
+files = ["src", "../scripts"]
+exclude = ["migrations/versions"]
+scripts_are_modules = true
+
+[[tool.mypy.overrides]]
+module = "openpyxl.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+filterwarnings = ["error"]

@@ -1,0 +1,20 @@
+# Settings of this computer for Personal Finance Manager.
+#
+# The setup copies this file to the data folder and names it config.toml:
+#   Windows   %LOCALAPPDATA%\PersonalFinanceManager\config.toml
+#   macOS     ~/Library/Application Support/PersonalFinanceManager/config.toml
+#   Linux     ~/.local/share/personal-finance-manager/config.toml
+#
+# To change a setting, remove the # in front of it, then restart the application.
+
+# The application opens at http://127.0.0.1 followed by this port. Allowed: 1024 to 65535.
+# port = 8080
+
+# Another place for the database, logs and safety copies. It must be on a disk of this
+# computer, and not in a folder that iCloud, OneDrive, Dropbox or Google Drive synchronizes.
+# Use single quotes, so that Windows paths work as written: 'D:\Finance'
+# data_folder = '/Volumes/Data/Finance'
+
+# Where "Check for updates" in Settings looks for new versions: a project on GitHub. Needed only
+# if you use the version of somebody else.
+# repository = 'owner/personal-finance-manager'

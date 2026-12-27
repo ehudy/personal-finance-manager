@@ -1,0 +1,124 @@
+# ---------------------------------------------------------------------------
+# Financial data must never enter Git. Do not weaken this section.
+# ---------------------------------------------------------------------------
+
+# Databases, including SQLite side files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+
+# Files that the running application writes, if its data folder were ever in here
+/config.toml
+server.json
+start-*.json
+instance.lock
+update.lock
+backup.lock
+backup-folder.txt
+database-location.txt
+
+# Backups
+*.zip
+*.bak
+*.backup
+*.7z
+*.rar
+PFM-*
+/data/
+/backups/
+
+# Quicken files and exports
+*.[qQ][iI][fF]
+*.[qQ][dD][fF]*
+*.[qQ][dD][bB]
+*.[qQ][eE][lL]
+*.[qQ][pP][hH]
+*.[qQ][sS][dD]
+*.[qQ][tT][xX]
+*.[oO][fF][xX]
+*.[qQ][fF][xX]
+
+# Bank statements and spreadsheets
+*.[cC][sS][vV]
+*.[xX][lL][sS]
+*.[xX][lL][sS][xX]
+*.[xX][lL][sS][mM]
+*.[pP][dD][fF]
+
+# Fictional test files are the only exception
+!/backend/tests/fixtures/**/fictional_*
+
+# Words that must never appear in the project, such as real names (see CLAUDE.md)
+/.private-words
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---------------------------------------------------------------------------
+# Generated files
+# ---------------------------------------------------------------------------
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Packages and archives of a release: they are uploaded, never committed
+*.dmg
+*.exe
+*.msi
+*.pkg
+*.app/
+*.tar.gz
+*.tgz
+*.sha256
+SHA256SUMS.txt
+
+# Tools for this project only, such as Node.js 24
+/.tools/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Finished interface: built and added only on the release branch
+/backend/src/pfm/web/
+
+# Test results and logs
+test-results/
+playwright-report/
+*.log
+
+# Unfinished files
+*.tmp
+*.part
+*.orig
+*.rej
+
+# Computer and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.claude/
+CLAUDE.local.md
+
+# Private notes about the development. They are never published.
+/docs/internal/

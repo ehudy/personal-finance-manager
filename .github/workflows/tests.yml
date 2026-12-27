@@ -1,0 +1,50 @@
+name: Tests
+
+# Started by hand: nothing starts this by itself. See docs/DEVELOPMENT.md, section 7.
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: The system on which the tests run
+        type: choice
+        default: all
+        options: [all, windows-latest, macos-latest, macos-15-intel, ubuntu-latest]
+      part:
+        description: The part of the checks
+        type: choice
+        default: everything
+        options: [everything, format, types, backend, install, frontend, browser]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        system: >-
+          ${{ fromJSON(inputs.system == 'all'
+          && '["windows-latest", "macos-latest", "macos-15-intel", "ubuntu-latest"]'
+          || format('["{0}"]', inputs.system)) }}
+    steps:
+      # Every action is fixed to the checksum of a version, so that it cannot change unnoticed.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.node-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.21"
+      - name: Install the packages
+        run: uv run --no-project --managed-python --python 3.14 scripts/dev/bootstrap.py
+      - name: Run all tests and checks
+        run: uv run --directory backend python ../scripts/dev/check.py ${{ inputs.part != 'everything' && inputs.part || '' }}
+      - name: Search the whole history for financial data
+        run: uv run --directory backend python ../scripts/dev/data_guard.py --history
