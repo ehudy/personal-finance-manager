@@ -46,6 +46,7 @@ _TYPES = {
 }  # fmt: skip
 _WITH_PRICE = {"buy", "sell", "reinvest"}
 DIVIDENDS = "dividends"  # not a category, but income of its own
+_UPDATE = "balance adjustment"  # the payee that Quicken 2004 writes for "Update Balance"
 
 
 class AccountChoice(Fields):
@@ -156,6 +157,7 @@ class _Planner:
         rows = [(row.day, order[name], place, row) for name, one in content.registers.items()
                 for place, row in enumerate(one.rows)]  # fmt: skip
         plan.rows = [row for *_, row in sorted(rows, key=lambda one: one[:3])]
+        self._updated_balances()
         plan.file_holdings = _holdings_in_files(plan.rows)
         for row in plan.rows:
             for category, amount in _flows(row):
@@ -263,6 +265,16 @@ class _Planner:
                 row.reason = f"It is before {own.opens_on:%d/%m/%Y}, the opening date of {quoted(own.name)}"
             for part in row.parts:
                 part.is_before_opening = part.account is not None and row.day < self.plan.targets[part.account].opens_on
+
+    def _updated_balances(self) -> None:
+        """For "Update Balance", Quicken 2004 writes an entry with a category that the user had to choose. In an account
+        that is valued by hand it says what the account was worth, so it is growth, and neither income nor expense."""
+        for row in self.plan.rows:
+            is_update = key(row.payee or "") == _UPDATE and row.trade is None and len(row.parts) == 1
+            if is_update and self.plan.targets[row.account].behavior == "valued" and row.parts[0].account is None:
+                part = row.parts[0]
+                memo = " - ".join(filter(None, [part.category, part.memo])) or None
+                row.parts = [Part(part.amount, is_adjustment=True, memo=memo)]
 
     # --- What is there already ------------------------------------------------------------------------------------
 
@@ -585,13 +597,13 @@ class _Planner:
     # --- The rest -------------------------------------------------------------------------------------------------
 
     def _valuations(self) -> None:
-        """An adjustment of an asset states its value on that day, if nothing else is known about the account."""
+        """An adjustment of an asset states its value on that day."""
         today = date.today()  # noqa: DTZ011
         last: dict[tuple[str, date], Row] = {}
         for row in self.new:
             target = self.plan.targets[row.account]
             is_adjustment = len(row.parts) == 1 and row.parts[0].is_adjustment and row.trade is None
-            if is_adjustment and target.behavior == "valued" and target.account_id is None and row.day <= today:
+            if is_adjustment and target.behavior == "valued" and row.day <= today:
                 row.is_valuation = True
                 if earlier := last.get((row.account, row.day)):
                     earlier.state = "merged"  # one value at the end of a day contains both
@@ -607,6 +619,10 @@ class _Planner:
             notes.append(
                 f"{quoted(plan.targets[name].name)} has {what} that you made in Quicken. Nothing is added to it."
             )
+        for name, count in Counter(row.account for row in self.new if row.is_valuation).items():
+            what = counted(count, "update of its balance", "updates of its balance")
+            notes.append(f"{quoted(plan.targets[name].name)} has {what}. This becomes a stated value, so the change "
+                         "counts as growth, and neither as income nor as an expense.")  # fmt: skip
         for target in plan.targets.values():
             opening = target.register.opening
             if not target.register.has_records:

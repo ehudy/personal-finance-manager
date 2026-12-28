@@ -36,8 +36,9 @@ BRING YOUR DATA FROM QUICKEN
 
 In Quicken: File, Export, QIF File, with all accounts and all dates.
 Here: Import / Export, "Import from Quicken". Nothing is saved before you have
-seen what was found. This was tried only with invented files until now, so keep
-using Quicken until all balances agree. More is in the application under Help.
+seen what was found. Until now, this was tried with invented files and one small
+export of a real Quicken 2004, so keep using Quicken until all balances agree.
+More is in the application under Help.
 
 
 BEGIN AGAIN WITH NO DATA

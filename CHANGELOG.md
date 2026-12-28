@@ -2,6 +2,16 @@
 
 All notable changes. Version numbers follow [semantic versioning](docs/RELEASING.md#1-version-numbers).
 
+## Not published yet
+
+The first export of a real Quicken 2004 was imported and compared, entry by entry.
+
+### Fixed
+
+- Import from Quicken: a balance that was changed with "Update Balance" counted as income or an expense, also in a pension fund or another account that is valued by hand. There it is now a stated value, and the change counts as growth.
+- Import from Quicken: the opening balance of an investment account that begins with nothing was listed as a problem, and the account began with its first purchase.
+- Import from Quicken: a file that only brought the opening balance of an account that is already there was refused as "nothing new".
+
 ## 0.16.1 (27 December 2026)
 
 The first public version.

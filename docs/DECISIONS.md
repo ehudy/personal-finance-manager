@@ -292,7 +292,7 @@ Numbers are never used again, because the code refers to them. Missing numbers w
 - Each page asks how much time is left, rarely at first and every five seconds near the end. From one minute on, it shows a question above every other window, without closing one. While it is shown, only its button counts. If another page is used, it disappears.
 - `PFM_STOP_AFTER_SECONDS` sets a shorter time to try it, and 0 for never. The version with real data ignores it.
 
-**A108. The import from Quicken plans first, and then does exactly that.** It is built from the published QIF format and fictional files. Files from a real Quicken may show what has to be refined.
+**A108. The import from Quicken plans first, and then does exactly that.** It is built from the published QIF format and fictional files. The first file of a real Quicken 2004 has shown what had to be refined: see A109. Longer ones may show more.
 
 - The files are read in the memory of the application, and nothing is kept between the steps. The page sends them again together with the choices of the user.
 - The plan says for every record what will become of it. The preview shows the plan and has a checksum. The import makes the plan again, and refuses if the checksum is another one, because then the user has not seen what would happen.
@@ -304,7 +304,10 @@ Numbers are never used again, because the code refers to them. Missing numbers w
 
 - **Transfers** stand in both accounts. The two sides find each other by accounts, day and amount, also if one side is a part of a split, or the sum of several parts. In different currencies, they are paired by size if there are equally many. What finds no partner is still entered, and listed. If the other account is imported later, its side is recognized.
 - **Accounts that begin later here:** a transfer from before the opening date counts against opening balances, because the opening balance already contains it. Entries of the account itself from before that date are left out and listed.
-- **Nothing is balanced.** Adjustments that Quicken contains stay adjustments. For a new account of the kind "value from statements", they become stated values. The import adds none of its own.
+- **Nothing is balanced.** Adjustments that Quicken contains stay adjustments. For an account of the kind "value from statements", they become stated values. The import adds none of its own.
+- **"Update Balance"** of Quicken 2004 writes an entry with the payee "Balance Adjustment" and a category that the user had to choose, and not an adjustment. In an account of the kind "value from statements" it becomes a stated value too, because growth is never income here (A75). The category goes into the comment. In other accounts it stays an ordinary entry, because there it usually means money that was spent.
+- **A stated value** is what the register of Quicken says at the end of the day. A later import adds the new ones, and never changes a value that is there for the same day.
+- **An investment account that begins with nothing** has an opening balance without any amount in Quicken 2004. It is read as zero. Any other record without an amount is listed.
 - **No category** becomes the category "No category in Quicken", so that these entries can be found and corrected. Categories below the second level are joined, "B - C". Classes go into the comment.
 - **Actions with an X** (such as BuyX) become a transfer and the action itself, both in the cash of the investment account. So both registers look as in Quicken.
 - **A split** of shares counts for all accounts, as here every security has one history. Quicken writes how many new shares there are for ten old ones. The preview shows the ratio.

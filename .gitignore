@@ -38,16 +38,19 @@ PFM-*
 *.[qQ][eE][lL]
 *.[qQ][pP][hH]
 *.[qQ][sS][dD]
+*.[iI][dD][xX]
 *.[qQ][tT][xX]
 *.[oO][fF][xX]
 *.[qQ][fF][xX]
 
-# Bank statements and spreadsheets
+# Bank statements, spreadsheets and documents
 *.[cC][sS][vV]
 *.[xX][lL][sS]
 *.[xX][lL][sS][xX]
 *.[xX][lL][sS][mM]
 *.[pP][dD][fF]
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
 
 # Fictional test files are the only exception
 !/backend/tests/fixtures/**/fictional_*

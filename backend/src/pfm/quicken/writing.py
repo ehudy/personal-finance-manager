@@ -241,13 +241,14 @@ class _Writer:
                 leg.row.postings.append(posting)
 
     def _value(self, row: Row) -> None:
-        """What an asset was worth at the end of this day, as its register in Quicken says it."""
+        """What an asset was worth at the end of this day, as its register in Quicken says it. Also after an earlier
+        import, whose records count too."""
         own = self.plan.targets[row.account]
         value = own.opening + sum(
-            one.amount for one in own.register.rows if one.day <= row.day and one.state in {"new", "merged"}
+            one.amount for one in own.register.rows if one.day <= row.day and one.state not in {"problem", "early"}
         )
         fields = accounts.NewValuation(
-            date=row.day, value=to_text(value), comment=_short(_joined(row.payee, row.memo), 1000),
+            date=row.day, value=to_text(value), comment=_short(_joined(row.payee, row.parts[0].memo, row.memo), 1000),
             request_id=uuid.uuid4(),
         )  # fmt: skip
         number = accounts.create_valuation(self.session, own.account_id or 0, fields)

@@ -432,7 +432,10 @@ class _Reader:
         if security:
             self.content.securities.setdefault(key(security), QuickenSecurity(security))
         if base == "cash":
-            row.parts = [self._part(register, record.get("L"), self._money(self._total(record)), None)]
+            # Quicken 2004 writes the opening balance of an investment account without any amount if it is zero.
+            is_own = target.account is not None and key(target.account) == key(register.name)
+            total = self._total(record) or ("0" if is_own else "")
+            row.parts = [self._part(register, record.get("L"), self._money(total), None)]
             if security:
                 row.memo = _joined(row.memo, security)
             return row

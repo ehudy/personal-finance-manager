@@ -2,7 +2,7 @@
 
 For version 0.15.0. With it you set up your household, bring your data from Quicken, enter transactions in several currencies, keep investments and pension funds, compare your accounts with the statements of your bank, plan budgets and read reports.
 
-**Keep using Quicken beside it for now.** The import has only read invented files so far. Rely on this application alone when all balances agree with Quicken.
+**Keep using Quicken beside it for now.** So far, the import has read invented files and one small export of a real Quicken 2004, but no history of many years. Rely on this application alone when all balances agree with Quicken.
 
 **To look around first, start the demo:** see [section 21](#21-the-demo).
 
@@ -519,6 +519,7 @@ The report compares every balance, every number of shares, and the income and ex
 - **Equal entries** on one day stay two. Importing the same file again, or a longer one, adds only what is new.
 - **Entries that you have typed yourself** are not doubled: a record of the same day and amount is left out, and listed.
 - **Adjustments** that you made in Quicken stay adjustments. The import never adds one of its own.
+- **Update Balance:** if you used it in Quicken for an account that is valued by hand, such as a pension fund, each update becomes a stated value. The change counts as growth, and neither as income nor as an expense. The category from Quicken is in the comment. In any other account it stays an ordinary entry with its category.
 - **Entries without a category** get the category "No category in Quicken".
 - **Reconciled entries** stay reconciled, through one statement that contains all of them.
 

@@ -6,7 +6,7 @@ It combines the fast, keyboard-first entry of classic desktop programs such as Q
 
 ![The dashboard with invented data](docs/images/dashboard.png)
 
-> **Early version.** It was developed and used on a Mac with an Intel processor. On the other systems only the automated tests have run, and nobody has installed it there by hand yet. The import from Quicken was tested only with invented files. Keep the program that you use today until you have compared the results.
+> **Early version.** It was developed and used on a Mac with an Intel processor. On the other systems only the automated tests have run, and nobody has installed it there by hand yet. The import from Quicken was tested with invented files and one small export of a real Quicken 2004. Keep the program that you use today until you have compared the results.
 
 ## What it does
 

@@ -198,6 +198,8 @@ def _letters(contents: list[bytes]) -> list[Letters]:
 
 
 def _action(plan: Plan, row: Any) -> str:
+    if row.is_valuation:
+        return "Stated value"
     parts = [part.category or f"[{plan.targets[part.account].register.name}]" if part.account or part.category
              else "Adjustment" if part.is_adjustment else "No category" for part in row.parts]  # fmt: skip
     if row.trade:
@@ -287,7 +289,7 @@ def import_files(database: Database, backups: Backups, wanted: QuickenWanted) ->
         if _preview(plan, encoding, contents).seen != wanted.seen:
             advice = "Nothing was imported. The page now shows the current state. Look at it again."
             raise Problem("changed_meanwhile", "The data has changed in the meantime.", advice, status=409)
-        if not any(row.state in {"new", "merged", "matched"} for row in plan.rows) and not _new_accounts(plan):
+        if not any(row.state in {"new", "merged", "matched"} for row in plan.rows) and not _changes_accounts(plan):
             advice = "Everything that can be imported is already there."
             raise Problem("nothing_to_import", "There is nothing new in these files.", advice, status=409)
         return plan
@@ -320,8 +322,9 @@ def import_files(database: Database, backups: Backups, wanted: QuickenWanted) ->
     return number
 
 
-def _new_accounts(plan: Plan) -> bool:
-    return any(target.account_id is None for target in plan.targets.values())
+def _changes_accounts(plan: Plan) -> bool:
+    """A file can also bring only an account, or only the opening balance of one that is there already."""
+    return any(target.account_id is None or target.sets_opening for target in plan.targets.values())
 
 
 # --- Earlier imports ----------------------------------------------------------------------------------------------

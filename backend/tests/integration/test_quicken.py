@@ -276,6 +276,81 @@ def test_shares_move_between_accounts(household: Household, quicken: Importer) -
     assert report.counts.problems == 0
 
 
+# --- As Quicken 2004 writes it ------------------------------------------------------------------------------------
+
+
+FUND = register(
+    "Example Fund", "D3/31'20;T500.00;CX;PBalance Adjustment;LMisc", "D5/ 1'20;T200.00;PDeposit;L[Bank]",
+    "D6/30'20;T-150.00;CX;PBalance Adjustment;LMisc", kind="Oth A",
+)  # fmt: skip
+
+
+def stated(household: Household, name: str) -> list[tuple[str, str, str, str | None]]:
+    with household.database.read() as session:
+        found = accounts.list_valuations(session, details(household)[name].id).valuations
+    return [(f"{one.date:%d/%m}", one.value, one.growth, one.comment) for one in reversed(found)]
+
+
+def test_an_updated_balance_is_a_stated_value(household: Household, quicken: Importer) -> None:
+    """Quicken asks for a category when the balance is updated, but the growth of a fund is no income."""
+    bank = register("Bank", "D5/ 1'20;T-200.00;PDeposit;L[Example Fund]")
+    lists = "!Type:Cat\nNMisc\nE\n^\n"
+    preview = quicken.look(lists + bank + FUND)
+    assert [one.text for one in preview.entries] == ["Stated value", "[Example Fund]", "[Bank]", "Stated value"]
+    assert any("2 updates of its balance" in note for note in preview.notes)
+    report = quicken.run(lists + bank + FUND)
+    assert balances(household) == {"Bank": "800.00", "Example Fund": "1550.00"}
+    assert stated(household, "Example Fund") == [
+        ("31/03", "1500.00", "500.00", "Balance Adjustment - Misc"),
+        ("30/06", "1550.00", "-150.00", "Balance Adjustment - Misc"),
+    ]
+    assert (report.years, report.review) == ([], [])
+    # A newer file adds the next value, also to the account that is there by now.
+    later = "D9/30'20;T1,000.00;CX;PBalance Adjustment;LMisc\n^\n".replace(";", "\n")
+    report = quicken.run(lists + bank + FUND + later)
+    assert stated(household, "Example Fund")[2:] == [("30/09", "2550.00", "1000.00", "Balance Adjustment - Misc")]
+    assert (report.counts.entries, report.counts.known) == (1, 4)
+    assert {one.difference for one in report.accounts} == {"0.00"}
+
+
+def test_an_updated_balance_of_an_ordinary_account_keeps_its_category(household: Household, quicken: Importer) -> None:
+    report = quicken.run(register("Wallet", "D2/ 1'20;T-30.00;PBalance Adjustment;LMisc", kind="Cash"))
+    assert balances(household) == {"Wallet": "970.00"}
+    assert [(one.expenses, one.is_same) for one in report.years] == [("30.00", True)]
+
+
+def test_an_investment_account_that_begins_with_nothing(household: Household, quicken: Importer) -> None:
+    """Its opening balance has no amount at all."""
+    records = "D1/ 2'20;NCash;L[Broker]", "D3/ 1'20;NBuyX;YExample Ltd;I2;Q10;T25.00;O5.00;L[Bank];$25.00"
+    bank = register("Bank", "D3/ 1'20;T-25.00;PExample Ltd;L[Broker]")
+    report = quicken.run(bank + register("Broker", *records, kind="Invst", opening=None))
+    assert (report.review, report.counts.problems, report.counts.transfers) == ([], 0, 1)
+    assert balances(household) == {"Bank": "975.00", "Broker": "0.00"}
+    assert details(household)["Broker"].opening_date == date(2020, 1, 2)
+    assert [(one.security, one.quantity, one.cost, one.is_same) for one in report.holdings] == [
+        ("Example Ltd", "10", "25.00", True)
+    ]
+
+
+def test_another_record_without_an_amount_is_listed(household: Household, quicken: Importer) -> None:
+    records = "D1/ 2'20;NCash;L[Broker]", "D3/ 1'20;NCash;PSomething;LMisc"
+    report = quicken.run(register("Broker", *records, kind="Invst", opening=None))
+    assert reasons(report) == ["A number is missing."]
+
+
+def test_a_file_with_only_an_opening_balance(household: Household, quicken: Importer) -> None:
+    """Quicken writes the list of all accounts into the file of every single account."""
+    accounts_list = "!Account\nNBank\nTBank\n^\nNPounds\nTCash\n^\n"
+    quicken.run(accounts_list + register("Bank", "D2/ 1'20;T-1.00;PShop;LFood"))
+    assert balances(household) == {"Bank": "999.00", "Pounds": "0.00"}
+    only_opening = accounts_list + register("Pounds", kind="Cash", opening="70.00")
+    quicken.run(only_opening)
+    assert balances(household) == {"Bank": "999.00", "Pounds": "70.00"}
+    with pytest.raises(Problem) as caught:
+        quicken.run(only_opening)
+    assert caught.value.code == "nothing_to_import"
+
+
 def test_prices_in_agorot(household: Household, quicken: Importer) -> None:
     report = quicken.run(
         invest("D1/ 2'20;NBuy;YAlpha;I3,512;Q100;T3,512.00", "D1/ 5'20;NSell;YAlpha;I3,600;Q50;T1,800.00")

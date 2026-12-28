@@ -1,6 +1,6 @@
 # Moving from Quicken 2004
 
-**Status: the import is built, and tested with invented files.** It has not seen a file from a real Quicken 2004 yet, so expect that something has to be corrected after the first try. How to use it is in the [user guide](USER_GUIDE.md#16-importing-from-quicken).
+**Status: the import is built, and tested with invented files and one small export of a real Quicken 2004.** In that one, every entry, balance and holding agreed with Quicken after three corrections. It has not seen a history of many years yet, so expect that something has to be corrected after the first try. How to use it is in the [user guide](USER_GUIDE.md#16-importing-from-quicken).
 
 Keep using Quicken until every balance and holding has been verified in the new application.
 
@@ -52,7 +52,16 @@ Print each report **to a file** if you can (tab-delimited or text). Otherwise a 
 
 ### How sure this is
 
-The names of the fields come from [Quicken's help](https://info.quicken.com/win/export-data-from-quicken), which describes later versions. A user of Quicken 2004 XG described an export of all accounts. Nothing of this was tried with a real Quicken 2004 yet, so your window may look different.
+The names of the fields come from [Quicken's help](https://info.quicken.com/win/export-data-from-quicken), which describes later versions. A user of Quicken 2004 XG described an export of all accounts. Your window may look different.
+
+One small export of Quicken 2004 Deluxe has confirmed this:
+
+- All accounts, transactions, categories and securities can be exported into one file. A file of a single account also contains all the lists.
+- The dates in the file have the month first, as in 3/25'26, also if Quicken shows the day first. The import finds that out by itself if one day is later than the 12th.
+- The currency of an account is in no file.
+- The securities had no symbols, and the file contained no history of prices. The import then uses the prices of purchases and sales.
+
+This export contained no splits, dividends, stock splits, memos, closed accounts or Hebrew letters. These parts are tested only with invented files.
 
 ### What to do with the files
 
@@ -75,6 +84,7 @@ Then try the import in the [demo or in an empty installation](USER_GUIDE.md#16-i
 | Text encoding, important for Hebrew | Finds it out, and shows samples so that you can correct it |
 | Categories deeper than two levels | Joins the deeper levels into the subcategory name |
 | Classes | Adds them to the comment |
+| Whether an entry comes from "Update Balance" | Recognizes the payee "Balance Adjustment". In an account that is valued by hand it becomes a stated value, in any other one an ordinary entry. |
 | Prices in agorot | Recognizes them from shares, price and amount |
 
 ## 3. Investment actions
