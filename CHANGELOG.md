@@ -2,9 +2,11 @@
 
 All notable changes. Version numbers follow [semantic versioning](docs/RELEASING.md#1-version-numbers).
 
-## Not published yet
+## 0.16.2 (28 December 2026)
 
-The first export of a real Quicken 2004 was imported and compared, entry by entry.
+Three corrections of the import from Quicken. If you want to bring your data from Quicken, use this version and not 0.16.1.
+
+The import was compared with a small sample from a real Quicken 2004: every entry, balance and holding agreed. **It has not been verified yet with a complete history of many years.** The sample contained no split entries, dividends, stock splits, history of prices, closed accounts or Hebrew letters.
 
 ### Fixed
 

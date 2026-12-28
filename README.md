@@ -54,7 +54,7 @@ It combines the fast, keyboard-first entry of classic desktop programs such as Q
 | Windows 10 or 11, 64-bit | `windows-x86_64.zip` | Pass | Not yet |
 | Linux, 64-bit | `.tar.gz` with a setup | Pass | Not yet |
 
-The automated tests ran on an Intel Mac of the developer, and on computers of GitHub with macOS 26 (Apple processor), Windows Server 2025 and Ubuntu 26.04. They also install the application, start, update and remove it. But they are no real user's computer: they see no warnings, no virus scanner and no desktop. If you are the first on your system, [please report](https://github.com/ehudy/personal-finance-manager/issues) what is different from the guide.
+The automated tests ran on an Intel Mac of the developer, and on computers of GitHub with macOS 26 (Apple processor), Windows Server 2025 and Ubuntu 26.04. They also install the application, start, update and remove it. The last run on the computers of GitHub was with version 0.16.1. But they are no real user's computer: they see no warnings, no virus scanner and no desktop. If you are the first on your system, [please report](https://github.com/ehudy/personal-finance-manager/issues) what is different from the guide.
 
 Any current browser works. The tests use Chrome.
 
