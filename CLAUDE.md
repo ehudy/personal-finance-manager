@@ -20,9 +20,18 @@ Personal Finance Manager: a self-hosted, single-user personal finance web applic
 - Change the documents and `CHANGELOG.md` in the same commit as the code. Commit locally after each milestone.
 - A release follows `docs/RELEASING.md`, section 3, up to the files in `dist/`. The maintainer publishes them.
 
+## Tests and GitHub Actions
+
+- Ordinary testing runs locally, on the maintainer's Mac, with targeted tests for what changed. Do not run the complete check or other exhaustive tests repeatedly.
+- Never run GitHub Actions without the maintainer's explicit approval. This includes repeating a run.
+- The workflows start only by hand (`workflow_dispatch`). Never add a trigger for pushes, commits, pull requests, releases or a schedule.
+- No tests on other systems, unless a specific issue justifies them and the maintainer approves.
+- Never use paid resources of GitHub.
+- Keep the existing tests and workflows for later use, and do not delete the results of earlier runs unnecessarily.
+
 ## Never without the maintainer's explicit approval
 
-- Create a remote repository, push, publish, upload, or change what starts GitHub Actions.
+- Create a remote repository, push, publish, upload, run GitHub Actions, or change what starts them.
 - Accept connections from anywhere but this computer.
 - Choose or change the license.
 
